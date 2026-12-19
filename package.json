@@ -15,7 +15,6 @@
   "dependencies": {
     "hexo": "^7.3.0",
     "hexo-abbrlink": "^2.2.1",
-    "hexo-butterfly-extjs": "^1.4.18",
     "hexo-deployer-git": "^4.0.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
@@ -28,5 +27,11 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
     "hexo-wordcount": "^6.0.1"
+  },
+  "overrides": {
+    "stylus": {
+      ".": "0.64.0",
+      "glob": "14.0.6"
+    }
   }
 }
