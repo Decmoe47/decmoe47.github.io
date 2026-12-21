@@ -1,8 +1,8 @@
 ---
 categories:
-  - 编程
-    - Vibe Coding
+  - 编程 - Vibe Coding
 title: 最近沉迷氛围编程的总结
+abbrlink: 9bbe7bd8
 date: 2026-12-21 00:00:00
 ---
 
