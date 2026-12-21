@@ -5,9 +5,14 @@ on:
     branches:
       - main # default branch
 
+concurrency:
+  group: github-pages
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +36,15 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+      - name: Commit generated short links
+        run: |
+          git add --update -- source/_posts
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'chore: save generated Hexo short links'
+            git push origin HEAD:refs/heads/main
+          fi
       - name: Copy docs folder to public
         run: | 
           cp -r docs public/
